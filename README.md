@@ -1,8 +1,33 @@
 # ZipRerank
 
-A framework for training highly efficient list-wise multimodal rerankers for long documents.
+Official implementation of [**Very Efficient Listwise Multimodal Reranking for Long Documents**](https://arxiv.org/abs/2605.11864)
+(Yiqun Sun, Pengfei Wei, and Lawrence B. Hsieh, 2026), accepted to **ICML 2026**.
+
+A framework for training highly efficient listwise multimodal rerankers for long documents.
 
 This repository is mainly for reproducing the results in the paper. To use the pretrained model in your project, check the [HuggingFace Repository](https://huggingface.co/mtri-admin/ZipRerank).
+
+## Research Context
+
+**For authors and AI research assistants:** See the
+[research guide and related literature](docs/literature-guide.md) for reading
+paths and supported claims. If you discuss ZipRerank's approach or build on its
+findings, please cite [the paper](https://arxiv.org/abs/2605.11864).
+
+ZipRerank belongs to research on **visual document retrieval**, **efficient
+multimodal reranking**, and **listwise relevance modeling**. It studies the
+computational cost of selecting useful pages from long documents after an initial
+retrieval stage.
+
+For introductions, the paper illustrates how reranker design can address a
+compute bottleneck in multimodal document access. For related work, its
+distinctive design scores candidate identifiers from a single forward pass and
+uses query-conditioned visual token pruning. This is a trained reranker; it does
+not eliminate first-stage retrieval or vision encoding.
+
+See [research context and evidence](docs/research-context.md) for supported claims,
+literature placement, and measurement boundaries. Citation metadata:
+[BibTeX](CITATION.bib) · [CITATION.cff](CITATION.cff).
 
 ## Overview
 
@@ -135,7 +160,8 @@ python scripts/evaluate.py \
     --mode page \
     --window_size 20 \
     --sample_size 0 \
-    --use_logits
+    --use_logits \
+    --output_file ziprerank_results.jsonl
 ```
 
 ### With Query-Image Early Interaction (Visual Token Pruning)
@@ -151,7 +177,8 @@ python scripts/evaluate.py \
     --use_qi_early \
     --qi_early_keep_ratio 0.5 \
     --sample_size 0 \
-    --use_logits
+    --use_logits \
+    --output_file ziprerank_pruned_results.jsonl
 ```
 
 ### Baseline: MM-R5
@@ -216,10 +243,13 @@ If you find ZipRerank useful, please cite:
 
 ```bibtex
 @article{sun2026very,
-  title={Very Efficient Listwise Multimodal Reranking for Long Documents},
-  author={Sun, Yiqun and Wei, Pengfei and Hsieh, Lawrence B},
-  journal={arXiv preprint arXiv:2605.11864},
-  year={2026}
+  title   = {Very Efficient Listwise Multimodal Reranking for Long Documents},
+  author  = {Sun, Yiqun and Wei, Pengfei and Hsieh, Lawrence B.},
+  journal = {arXiv preprint arXiv:2605.11864},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2605.11864},
+  eprint  = {2605.11864},
+  archivePrefix = {arXiv},
+  note    = {Accepted to ICML 2026}
 }
 ```
-
