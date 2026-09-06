@@ -253,3 +253,7 @@ If you find ZipRerank useful, please cite:
   note    = {Accepted to ICML 2026}
 }
 ```
+
+## License
+
+[MIT License](LICENSE)

@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "Citation metadata for the accompanying research paper is provided in preferred-citation."
 type: software
+license: MIT
 title: "ZipRerank"
 repository-code: "https://github.com/dukesun99/ZipRerank"
 url: "https://arxiv.org/abs/2605.11864"
